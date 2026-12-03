@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/empresas/lista">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista" style="background-color: #152C6B;">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="#">Documentos</a>
+      <a href="/tickets/lista">Tickets</a>
+      <a href="#">Prospectos (CRM)</a>
+      <a href="/comisiones/lista">Comisiones</a>
+      <a href="#">Cursos y Capacitaciones</a>
+      <a href="#">Matriz de riesgos</a>
+      <a href="#">Inspecciones</a>
+      <a href="#">Capacitaciones</a>
+      <a href="#">Plan de emergencias</a>
+      <a href="#">Indicadores</a>
+      <a href="#">Accidentes/Incidentes</a>
+      {% if user.rol == 'admin' %}
+      <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Subir Examen Ocupacional</h1>
+    <p class="subtitle">Empleado: <strong>{{ empleado.nombre_completo }}</strong></p>
+
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <div class="card" style="max-width: 600px;">
+      <!-- Ojo aquí: enctype="multipart/form-data" es obligatorio para subir archivos -->
+      <form method="post" action="/examenes/nuevo/{{ empleado.id }}" enctype="multipart/form-data">
+        
+        <div class="form-group">
+          <label>Tipo de Examen</label>
+          <select name="tipo" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px;">
+            <option value="Ingreso">Examen de Ingreso</option>
+            <option value="Periodico">Examen Periódico</option>
+            <option value="Egreso">Examen de Egreso</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Fecha del Examen</label>
+          <input type="date" name="fecha_examen" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px;">
+        </div>
+
+        <div class="form-group">
+          <label>Fecha de Vencimiento (Para alertas)</label>
+          <input type="date" name="fecha_vencimiento" style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px;">
+        </div>
+
+        <div class="form-group">
+          <label>Concepto</label>
+          <select name="concepto" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px;">
+            <option value="Apto">Apto</option>
+            <option value="Apto con Restricciones">Apto con Restricciones</option>
+            <option value="No Apto">No Apto</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Archivo del Examen (PDF o Imagen)</label>
+          <input type="file" name="archivo" accept=".pdf, image/*" style="width: 100%; padding: 10px; border: 1px dashed #D1D5DB; border-radius: 8px; background: #F9FAFB;">
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 20px;">Guardar Examen</button>
+        <a href="/empleados/lista" style="display: block; text-align: center; margin-top: 15px; color: #6B7280; text-decoration: none;">Cancelar</a>
+      </form>
+    </div>
+  </main>
+</div>
+{% endblock %}

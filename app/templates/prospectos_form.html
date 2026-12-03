@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/empresas/lista">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="/documentos/lista">Documentos</a>
+      <a href="/tickets/lista">Tickets</a>
+      <a href="/prospectos/lista" style="background-color: #152C6B;">Prospectos (CRM)</a>
+      <a href="/comisiones/lista">Comisiones</a>
+      <a href="#">Cursos y Capacitaciones</a>
+      <a href="#">Matriz de riesgos</a>
+      <a href="#">Inspecciones</a>
+      <a href="#">Capacitaciones</a>
+      <a href="#">Plan de emergencias</a>
+      <a href="#">Indicadores</a>
+      <a href="#">Accidentes/Incidentes</a>
+      {% if user.rol == 'admin' %}
+      <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Registrar Cliente Potencial</h1>
+    <p class="subtitle">Captura los datos iniciales para la valoración</p>
+
+    <div class="card" style="max-width: 700px;">
+      <form method="post" action="/prospectos/nuevo">
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+          <div class="form-group">
+            <label>Nombre de la Empresa</label>
+            <input type="text" name="nombre_empresa" required placeholder="Ej: Panadería La Espiga">
+          </div>
+          <div class="form-group">
+            <label>NIT (Opcional)</label>
+            <input type="text" name="nit" placeholder="Ej: 900.123.456-7">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+          <div class="form-group">
+            <label>Persona de Contacto</label>
+            <input type="text" name="contacto" required placeholder="Nombre del gerente/encargado">
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="text" name="telefono" placeholder="Ej: 310 123 4567">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+          <div class="form-group">
+            <label>Correo Electrónico</label>
+            <input type="email" name="email" placeholder="Ej: contacto@empresa.com">
+          </div>
+          <div class="form-group">
+            <label>Número de Empleados (Aprox.)</label>
+            <input type="number" name="num_empleados" placeholder="Ej: 15">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 20px;">Guardar Prospecto</button>
+        <a href="/prospectos/lista" style="display: block; text-align: center; margin-top: 15px; color: #6B7280; text-decoration: none;">Cancelar</a>
+      </form>
+    </div>
+  </main>
+</div>
+{% endblock %}

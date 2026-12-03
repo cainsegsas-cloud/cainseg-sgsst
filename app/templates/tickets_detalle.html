@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/empresas/lista">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="/documentos/lista">Documentos</a>
+      <a href="/tickets/lista" style="background-color: #152C6B;">Tickets</a>
+      <a href="/prospectos/lista">Prospectos (CRM)</a>
+      <a href="/comisiones/lista">Comisiones</a>
+      <a href="/cursos/lista">Cursos y Capacitaciones</a>
+      <a href="/sgsst/lista">Registros SG-SST</a>
+      {% if user.rol == 'admin' %}
+      <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Detalle del Ticket #{{ ticket.id }}</h1>
+    <p class="subtitle">Gestión y trazabilidad del caso</p>
+
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+      
+      <!-- Columna Izquierda: Información y Acciones -->
+      <div style="flex: 1; min-width: 300px;">
+        <div class="card" style="margin-bottom: 20px;">
+          <h3 style="color: #1E3A8A; margin-top: 0;">Información del Reporte</h3>
+          <p><strong>Tipo:</strong> {{ ticket.tipo }}</p>
+          <p><strong>Estado actual:</strong> 
+            <span style="background: #FEF08A; color: #854D0E; padding: 4px 8px; border-radius: 4px; font-weight: bold;">{{ ticket.estado }}</span>
+          </p>
+          <p><strong>Nivel Asignado:</strong> {{ ticket.nivel_requerido or 'Pendiente por asignar' }}</p>
+          <p><strong>Descripción Inicial:</strong></p>
+          <div style="background: #F9FAFB; padding: 15px; border-radius: 8px; border: 1px solid #E5E7EB; font-size: 14px;">
+            {{ ticket.descripcion.split('--- RESOLUCIÓN')[0] }}
+          </div>
+        </div>
+
+        <!-- Acciones del Administrador -->
+        {% if user.rol == 'admin' %}
+        <div class="card" style="border-left: 5px solid #84CC16;">
+          <h3 style="color: #1E3A8A; margin-top: 0;">Acciones del Administrador</h3>
+          <form method="post" action="/tickets/asignar/{{ ticket.id }}">
+            <div class="form-group">
+              <label>Nivel de Asesor Requerido</label>
+              <select name="nivel_requerido" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px;">
+                <option value="">Seleccione el nivel...</option>
+                <option value="1" {% if ticket.nivel_requerido == '1' %}selected{% endif %}>Nivel 1 (Técnico)</option>
+                <option value="2" {% if ticket.nivel_requerido == '2' %}selected{% endif %}>Nivel 2 (Tecnólogo)</option>
+                <option value="3" {% if ticket.nivel_requerido == '3' %}selected{% endif %}>Nivel 3 (Profesional)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Asignar a un Asesor (Opcional)</label>
+              <select name="asesor_asignado_id" style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px;">
+                <option value="">Sin asignar por ahora</option>
+                {% for asesor in asesores %}
+                <option value="{{ asesor.id }}" {% if ticket.asesor_asignado_id == asesor.id %}selected{% endif %}>{{ asesor.nombre }} ({{ asesor.rol }})</option>
+                {% endfor %}
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top: 10px;">Asignar Ticket</button>
+          </form>
+        </div>
+        {% endif %}
+
+        <!-- Acciones del Asesor -->
+        {% if user.rol != 'admin' and ticket.asesor_asignado_id == user.id %}
+        <div class="card" style="border-left: 5px solid #84CC16;">
+          <h3 style="color: #1E3A8A; margin-top: 0;">Resolver Ticket (Asesor)</h3>
+          <form method="post" action="/tickets/resolver/{{ ticket.id }}">
+            <div class="form-group">
+              <label>Comentario de Resolución o Evidencia</label>
+              <textarea name="comentario_resolucion" required rows="4" style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-family: inherit;" placeholder="Describa cómo se resolvió el caso..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top: 10px; background-color: #65A30D;">Marcar como Resuelto</button>
+          </form>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Columna Derecha: Línea de Tiempo -->
+      <div style="flex: 1; min-width: 300px;">
+        <div class="card">
+          <h3 style="color: #1E3A8A; margin-top: 0;">Línea de Tiempo del Caso</h3>
+          
+          <div style="border-left: 3px solid #84CC16; padding-left: 20px; margin-left: 10px; margin-top: 20px;">
+            {% for h in historial %}
+            <div style="margin-bottom: 25px; position: relative;">
+              <!-- El circulito verde -->
+              <div style="position: absolute; left: -27px; top: 2px; width: 12px; height: 12px; background-color: #84CC16; border-radius: 50%;"></div>
+              
+              <p style="margin: 0; font-size: 12px; color: #6B7280;">{{ h.created_at.strftime('%Y-%m-%d %H:%M') if h.created_at else '' }}</p>
+              <p style="margin: 0; font-weight: bold; color: #1E3A8A; text-transform: uppercase; font-size: 14px;">{{ h.accion }}</p>
+              <p style="margin: 0; font-size: 14px; color: #4B5563;">{{ h.comentario }}</p>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <a href="/tickets/lista" style="color: #6B7280; text-decoration: none;">← Volver a la lista de tickets</a>
+    </div>
+  </main>
+</div>
+{% endblock %}

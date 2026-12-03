@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+  <a href="/dashboard">Dashboard</a>
+  <a href="/empresas/lista">Empresas</a>
+  <a href="/centros/lista">Centros de trabajo</a>
+  <a href="/empleados/lista">Empleados</a>
+  <a href="/examenes/todos">Exámenes ocupacionales</a>
+  <a href="#">Documentos</a>
+  <a href="/tickets/lista">Tickets</a>
+  <a href="#">Prospectos (CRM)</a>
+  <a href="/comisiones/lista">Comisiones</a>
+  <a href="#">Cursos y Capacitaciones</a>
+  <a href="#">Matriz de riesgos</a>
+  <a href="#">Inspecciones</a>
+  <a href="#">Capacitaciones</a>
+  <a href="#">Plan de emergencias</a>
+  <a href="#">Indicadores</a>
+  <a href="#">Accidentes/Incidentes</a>
+  {% if user.rol == 'admin' %}
+  <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+  {% endif %}
+</nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Registrar Nuevo Centro de Trabajo</h1>
+    <p class="subtitle">Agrega una sede o sucursal a una empresa existente</p>
+
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <div class="card" style="max-width: 600px;">
+      <form method="post" action="/centros/nuevo">
+        
+        <div class="form-group">
+          <label>Empresa a la que pertenece</label>
+          <select name="empresa_id" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 16px;">
+            <option value="">Seleccione una empresa...</option>
+            {% for emp in empresas %}
+            <option value="{{ emp.id }}">{{ emp.nombre }} ({{ emp.nit }})</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Nombre de la Sede</label>
+          <input type="text" name="nombre_sede" required placeholder="Ej: Sede Principal, Sucursal Norte">
+        </div>
+
+        <div class="form-group">
+          <label>Dirección</label>
+          <input type="text" name="direccion" required placeholder="Ej: Calle 123 # 45-67">
+        </div>
+
+        <div class="form-group">
+          <label>Teléfono (Opcional)</label>
+          <input type="text" name="telefono" placeholder="Ej: 601 123 4567">
+        </div>
+
+        <div class="form-group">
+          <label>Asignar Vigía para esta Sede (Opcional)</label>
+          <select name="vigia_id" style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 16px;">
+            <option value="">Heredar Vigía de la empresa</option>
+            {% for v in vigias %}
+            <option value="{{ v.id }}">{{ v.nombre }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 10px;">Guardar Centro de Trabajo</button>
+        <a href="/centros/lista" style="display: block; text-align: center; margin-top: 15px; color: #6B7280; text-decoration: none;">Cancelar</a>
+      </form>
+    </div>
+  </main>
+</div>
+{% endblock %}

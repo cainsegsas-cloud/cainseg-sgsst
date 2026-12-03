@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/empresas/lista">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="/documentos/lista">Documentos</a>
+      <a href="/tickets/lista">Tickets</a>
+      <a href="/prospectos/lista">Prospectos (CRM)</a>
+      <a href="/comisiones/lista" style="background-color: #152C6B;">Comisiones</a>
+      <a href="#">Cursos y Capacitaciones</a>
+      <a href="#">Matriz de riesgos</a>
+      <a href="#">Inspecciones</a>
+      <a href="#">Capacitaciones</a>
+      <a href="#">Plan de emergencias</a>
+      <a href="#">Indicadores</a>
+      <a href="#">Accidentes/Incidentes</a>
+      {% if user.rol == 'admin' %}
+      <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Registrar Comisión</h1>
+    <p class="subtitle">Registra el cierre de un negocio y la comisión del asesor</p>
+
+    <div class="card" style="max-width: 600px;">
+      <form method="post" action="/comisiones/nueva">
+        
+        <div class="form-group">
+          <label>Asesor que cerró el negocio</label>
+          <select name="asesor_id" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px;">
+            <option value="">Seleccione un asesor...</option>
+            {% for asesor in asesores %}
+            <option value="{{ asesor.id }}">{{ asesor.nombre }} ({{ asesor.rol }})</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Monto del Contrato (en pesos)</label>
+          <input type="number" name="monto_contrato" required placeholder="Ej: 1500000">
+        </div>
+
+        <div class="form-group">
+          <label>Porcentaje de Comisión (%)</label>
+          <input type="number" name="porcentaje" required placeholder="Ej: 10" min="1" max="100">
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 20px;">Calcular y Guardar Comisión</button>
+        <a href="/comisiones/lista" style="display: block; text-align: center; margin-top: 15px; color: #6B7280; text-decoration: none;">Cancelar</a>
+      </form>
+    </div>
+  </main>
+</div>
+{% endblock %}

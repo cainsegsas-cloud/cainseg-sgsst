@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/empresas/lista" style="background-color: #152C6B;">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="#">Documentos</a>
+      <a href="/tickets/lista">Tickets</a>
+      <a href="#">Prospectos (CRM)</a>
+      <a href="/comisiones/lista">Comisiones</a>
+      <a href="#">Cursos y Capacitaciones</a>
+      <a href="#">Matriz de riesgos</a>
+      <a href="#">Inspecciones</a>
+      <a href="#">Capacitaciones</a>
+      <a href="#">Plan de emergencias</a>
+      <a href="#">Indicadores</a>
+      <a href="#">Accidentes/Incidentes</a>
+    </nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>{% if empresa %}Editar Empresa{% else %}Registrar Nueva Empresa{% endif %}</h1>
+    <p class="subtitle">Ingresa los datos básicos del cliente</p>
+
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <div class="card" style="max-width: 600px;">
+      <form method="post" action="{% if empresa %}/empresas/editar/{{ empresa.id }}{% else %}/empresas/nueva{% endif %}">
+        
+        <div class="form-group">
+          <label>Nombre de la Empresa</label>
+          <input type="text" name="nombre" required value="{{ empresa.nombre if empresa else '' }}" placeholder="Ej: Panadería La Espiga">
+        </div>
+        
+        <div class="form-group">
+          <label>NIT</label>
+          <input type="text" name="nit" required value="{{ empresa.nit if empresa else '' }}" placeholder="Ej: 900.123.456-7">
+        </div>
+
+        <div class="form-group">
+          <label>Representante Legal</label>
+          <input type="text" name="representante_legal" required value="{{ empresa.representante_legal if empresa else '' }}" placeholder="Nombre completo">
+        </div>
+
+        <div class="form-group">
+          <label>Número de Empleados</label>
+          <input type="number" name="num_empleados" required min="1" value="{{ empresa.num_empleados if empresa else '' }}" placeholder="Ej: 15">
+        </div>
+
+        <div class="form-group">
+          <label>Nivel de Riesgo (I - V)</label>
+          <select name="nivel_riesgo" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 16px;">
+            <option value="">Seleccione...</option>
+            {% for nivel in ['I', 'II', 'III', 'IV', 'V'] %}
+            <option value="{{ nivel }}" {% if empresa and empresa.nivel_riesgo == nivel %}selected{% endif %}>Riesgo {{ nivel }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Asignar Vigía (Opcional)</label>
+          <select name="vigia_global_id" style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 16px;">
+            <option value="">Sin vigía asignado por ahora</option>
+            {% for v in vigias %}
+            <option value="{{ v.id }}" {% if empresa and empresa.vigia_global_id == v.id %}selected{% endif %}>{{ v.nombre }}</option>
+            {% endfor %}
+          </select>
+          <small style="color: #6B7280; font-size: 12px; display: block; margin-top: 5px;">Los vigías se crean desde el panel de Configuración.</small>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 10px;">
+          {% if empresa %}Guardar Cambios{% else %}Guardar Empresa{% endif %}
+        </button>
+        <a href="/empresas/lista" style="display: block; text-align: center; margin-top: 15px; color: #6B7280; text-decoration: none;">Cancelar</a>
+      </form>
+    </div>
+  </main>
+</div>
+{% endblock %}

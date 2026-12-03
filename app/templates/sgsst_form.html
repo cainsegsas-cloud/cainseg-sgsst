@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/empresas/lista">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="/documentos/lista">Documentos</a>
+      <a href="/tickets/lista">Tickets</a>
+      <a href="/prospectos/lista">Prospectos (CRM)</a>
+      <a href="/comisiones/lista">Comisiones</a>
+      <a href="/cursos/lista">Cursos y Capacitaciones</a>
+      <a href="/sgsst/lista" style="background-color: #152C6B;">Registros SG-SST</a>
+      {% if user.rol == 'admin' %}
+      <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Nuevo Registro SG-SST</h1>
+    <p class="subtitle">Registra matrices, inspecciones, accidentes o indicadores</p>
+
+    <div class="card" style="max-width: 700px;">
+      <form method="post" action="/sgsst/nuevo">
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+          <div class="form-group">
+            <label>Empresa</label>
+            <select name="empresa_id" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px;">
+              <option value="">Seleccione...</option>
+              {% for emp in empresas %}
+              <option value="{{ emp.id }}">{{ emp.nombre }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tipo de Registro</label>
+            <select name="tipo_registro" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px;">
+              <option value="Matriz Riesgos">Matriz de Riesgos</option>
+              <option value="Inspeccion">Inspección de Seguridad</option>
+              <option value="Plan Emergencia">Plan de Emergencia</option>
+              <option value="Indicador">Indicador</option>
+              <option value="Accidente">Accidente/Incidente</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Título del Registro</label>
+          <input type="text" name="titulo" required placeholder="Ej: Inspección extintores sede principal">
+        </div>
+
+        <div class="form-group">
+          <label>Fecha (Opcional)</label>
+          <input type="date" name="fecha" style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px;">
+        </div>
+
+        <div class="form-group">
+          <label>Descripción / Observaciones</label>
+          <textarea name="descripcion" required rows="4" style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-family: inherit;" placeholder="Detalle del registro..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 20px;">Guardar Registro</button>
+        <a href="/sgsst/lista" style="display: block; text-align: center; margin-top: 15px; color: #6B7280; text-decoration: none;">Cancelar</a>
+      </form>
+    </div>
+  </main>
+</div>
+{% endblock %}

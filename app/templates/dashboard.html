@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard" style="background-color: #152C6B;">Dashboard</a>
+      <a href="/empresas/lista">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="/documentos/lista">Documentos</a>
+      <a href="/tickets/lista">Tickets</a>
+      <a href="/prospectos/lista">Prospectos (CRM)</a>
+      <a href="/comisiones/lista">Comisiones</a>
+      <a href="/cursos/lista">Cursos y Capacitaciones</a>
+      <a href="/sgsst/lista">Registros SG-SST</a>
+      {% if user.rol == 'admin' %}
+      <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Bienvenido, {{ user.nombre }}</h1>
+    <p class="subtitle">Panel de administración — Cainseg SAS</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <p class="label">Empresas registradas</p>
+        <p class="value text-azul">{{ total_empresas }}</p>
+      </div>
+      <div class="card">
+        <p class="label">Tickets pendientes</p>
+        <p class="value text-verde">{{ tickets_abiertos }}</p>
+      </div>
+      <div class="card">
+        <p class="label">Exámenes registrados</p>
+        <p class="value text-negro">{{ total_examenes }}</p>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}

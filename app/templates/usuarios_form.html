@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+  <a href="/dashboard">Dashboard</a>
+  <a href="/empresas/lista">Empresas</a>
+  <a href="/centros/lista">Centros de trabajo</a>
+  <a href="/empleados/lista">Empleados</a>
+  <a href="/examenes/todos">Exámenes ocupacionales</a>
+  <a href="#">Documentos</a>
+  <a href="/tickets/lista">Tickets</a>
+  <a href="#">Prospectos (CRM)</a>
+  <a href="/comisiones/lista">Comisiones</a>
+  <a href="#">Cursos y Capacitaciones</a>
+  <a href="#">Matriz de riesgos</a>
+  <a href="#">Inspecciones</a>
+  <a href="#">Capacitaciones</a>
+  <a href="#">Plan de emergencias</a>
+  <a href="#">Indicadores</a>
+  <a href="#">Accidentes/Incidentes</a>
+  {% if user.rol == 'admin' %}
+  <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+  {% endif %}
+</nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Crear Nuevo Usuario</h1>
+    <p class="subtitle">Registra un asesor, vigía o administrador</p>
+
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <div class="card" style="max-width: 600px;">
+      <form method="post" action="/usuarios/nuevo">
+        
+        <div class="form-group">
+          <label>Nombre Completo</label>
+          <input type="text" name="nombre" required placeholder="Ej: Juan Pérez">
+        </div>
+
+        <div class="form-group">
+          <label>Correo Electrónico</label>
+          <input type="email" name="email" required placeholder="Ej: juan@correo.com">
+        </div>
+
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" name="password" required placeholder="Mínimo 6 caracteres">
+        </div>
+
+        <div class="form-group">
+          <label>Rol en el Sistema</label>
+          <select name="rol" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 16px;">
+            <option value="">Seleccione un rol...</option>
+            <option value="vigia">Vigía (Solo lectura y tickets)</option>
+            <option value="asesor_n1">Asesor Nivel 1 (Técnico)</option>
+            <option value="asesor_n2">Asesor Nivel 2 (Tecnólogo)</option>
+            <option value="asesor_n3">Asesor Nivel 3 (Profesional)</option>
+            <option value="auditor">Auditor</option>
+            <option value="admin">Administrador Global</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 10px;">Guardar Usuario</button>
+        <a href="/usuarios/lista" style="display: block; text-align: center; margin-top: 15px; color: #6B7280; text-decoration: none;">Cancelar</a>
+      </form>
+    </div>
+  </main>
+</div>
+{% endblock %}

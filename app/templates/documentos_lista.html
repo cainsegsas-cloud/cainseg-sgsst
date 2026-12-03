@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/empresas/lista">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="/documentos/lista" style="background-color: #152C6B;">Documentos</a>
+      <a href="/tickets/lista">Tickets</a>
+      <a href="#">Prospectos (CRM)</a>
+      <a href="/comisiones/lista">Comisiones</a>
+      <a href="#">Cursos y Capacitaciones</a>
+      <a href="#">Matriz de riesgos</a>
+      <a href="#">Inspecciones</a>
+      <a href="#">Capacitaciones</a>
+      <a href="#">Plan de emergencias</a>
+      <a href="#">Indicadores</a>
+      <a href="#">Accidentes/Incidentes</a>
+      {% if user.rol == 'admin' %}
+      <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h1>Documentos de Empresas</h1>
+      <a href="/documentos/nuevo" class="btn-primary" style="width: auto; padding: 10px 20px; text-decoration: none;">+ Subir Documento</a>
+    </div>
+    <p class="subtitle">Archivo legal y certificados de tus clientes</p>
+
+    {% if documentos|length == 0 %}
+      <div class="card">
+        <p style="text-align: center; color: #6B7280;">Aún no hay documentos subidos.</p>
+      </div>
+    {% else %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+          <thead style="background-color: #1E3A8A; color: white;">
+            <tr>
+              <th style="padding: 15px; text-align: left;">Documento</th>
+              <th style="padding: 15px; text-align: left;">Tipo</th>
+              <th style="padding: 15px; text-align: left;">Vencimiento</th>
+              <th style="padding: 15px; text-align: center;">Archivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for doc in documentos %}
+            <tr style="border-bottom: 1px solid #E5E7EB;">
+              <td style="padding: 15px; font-weight: 600;">{{ doc.nombre_documento }}</td>
+              <td style="padding: 15px;">{{ doc.tipo_documento }}</td>
+              <td style="padding: 15px;">{{ doc.fecha_vencimiento or 'N/A' }}</td>
+              <td style="padding: 15px; text-align: center;">
+                <a href="{{ doc.archivo }}" target="_blank" style="color: #1E3A8A; font-weight: bold; text-decoration: none;">👁️ Ver Archivo</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}
