@@ -10,8 +10,6 @@ from app.empresas import router as empresas_router
 from app.usuarios import router as usuarios_router
 from app.centros import router as centros_router
 from app.empleados import router as empleados_router
-from app.centros import router as centros_router
-from app.empleados import router as empleados_router
 from app.examenes import router as examenes_router
 from app.documentos import router as documentos_router
 from app.tickets import router as tickets_router
@@ -63,9 +61,15 @@ def login_post(
         return templates.TemplateResponse(
             "login.html", {"request": request, "error": "Credenciales incorrectas"}
         )
+
+    if not user.activo:
+        return templates.TemplateResponse(
+            "login.html", {"request": request, "error": "Tu cuenta está bloqueada. Contacta al administrador."}
+        )
+
     token = create_access_token({"sub": user.email, "rol": user.rol, "nombre": user.nombre})
     response = RedirectResponse(url="/dashboard", status_code=302)
-    response.set_cookie(key="access_token", value=token, httponly=True, max_age=28800, samesite="lax")
+    response.set_cookie(key="access_token", value=token, httponly=True, max_age=28800)
     return response
 
 @app.get("/dashboard", response_class=HTMLResponse)
@@ -93,10 +97,15 @@ def dashboard(request: Request, db: Session = Depends(get_db)):
         "tickets_abiertos": tickets_abiertos,
         "total_examenes": total_examenes
     })
+
+@app.get("/logout")
+def logout():
+    response = RedirectResponse(url="/login", status_code=302)
+    response.delete_cookie("access_token")
+    return response
+
 app.include_router(empresas_router)
 app.include_router(usuarios_router)
-app.include_router(centros_router)
-app.include_router(empleados_router)
 app.include_router(centros_router)
 app.include_router(empleados_router)
 app.include_router(examenes_router)
@@ -108,18 +117,3 @@ app.include_router(cursos_router)
 app.include_router(sgsst_router)
 app.include_router(cumplimiento_router)
 app.include_router(planes_router)
-@app.get("/test_upload", response_class=HTMLResponse)
-def test_upload_form(request: Request):
-    return templates.TemplateResponse("test_upload.html", {"request": request})
-
-@app.post("/test_upload")
-async def test_upload_post(request: Request):
-    form_data = await request.form()
-    archivo = form_data.get("mi_archivo")
-    print("DEBUG TEST UPLOAD:", archivo, type(archivo))
-    return {"mensaje": "Prueba recibida", "archivo": str(archivo)}
-@app.get("/logout")
-def logout():
-    response = RedirectResponse(url="/login", status_code=302)
-    response.delete_cookie("access_token")
-    return response

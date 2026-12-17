@@ -71,3 +71,33 @@ def guardar_usuario(
     db.commit()
     
     return RedirectResponse(url="/usuarios/lista", status_code=302)
+
+# 4. Ruta para BLOQUEAR/ACTIVAR un usuario (solo admin)
+@router.post("/usuarios/bloquear/{usuario_id}", response_class=HTMLResponse)
+def bloquear_usuario(usuario_id: int, request: Request, db: Session = Depends(get_db)):
+    user = obtener_usuario(request, db)
+    if not user or user.rol != 'admin':
+        return RedirectResponse(url="/usuarios/lista", status_code=302)
+    
+    usuario = db.query(Usuario).filter(Usuario.id == usuario_id).first()
+    if usuario:
+        usuario.activo = not usuario.activo  # Cambia el estado
+        db.commit()
+    
+    return RedirectResponse(url="/usuarios/lista", status_code=302)
+
+# 5. Ruta para ELIMINAR un usuario (solo admin)
+@router.post("/usuarios/eliminar/{usuario_id}", response_class=HTMLResponse)
+def eliminar_usuario(usuario_id: int, request: Request, db: Session = Depends(get_db)):
+    user = obtener_usuario(request, db)
+    if not user or user.rol != 'admin':
+        return RedirectResponse(url="/usuarios/lista", status_code=302)
+    
+    # No permitir que el admin se elimine a sí mismo
+    if usuario_id == user.id:
+        return RedirectResponse(url="/usuarios/lista", status_code=302)
+    
+    db.query(Usuario).filter(Usuario.id == usuario_id).delete()
+    db.commit()
+    
+    return RedirectResponse(url="/usuarios/lista", status_code=302)

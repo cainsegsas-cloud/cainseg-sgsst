@@ -7,28 +7,23 @@
       <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
     </div>
     <nav class="sidebar-nav">
-  <a href="/dashboard">Dashboard</a>
-  <a href="/empresas/lista">Empresas</a>
-  <a href="/centros/lista">Centros de trabajo</a>
-  <a href="/empleados/lista">Empleados</a>
-  <a href="/examenes/todos">Exámenes ocupacionales</a>
-  <a href="#">Documentos</a>
-  <a href="/tickets/lista">Tickets</a>
-  <a href="#">Prospectos (CRM)</a>
-  <a href="/comisiones/lista">Comisiones</a>
-  <a href="#">Cursos y Capacitaciones</a>
-  <a href="/sgsst/lista">Registros SG-SST</a>
-<a href="/cumplimiento/lista">Cumplimiento 0312</a>
-<a href="/planes/lista">Planes Anual y Capacitaciones</a>
-  
-  
-  
-  
-  
-  {% if user.rol == 'admin' %}
-  <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
-  {% endif %}
-</nav>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/empresas/lista">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="/documentos/lista">Documentos</a>
+      <a href="/tickets/lista">Tickets</a>
+      <a href="/prospectos/lista">Prospectos (CRM)</a>
+      <a href="/comisiones/lista">Comisiones</a>
+      <a href="/cursos/lista">Cursos y Capacitaciones</a>
+      <a href="/sgsst/lista">Registros SG-SST</a>
+      <a href="/cumplimiento/lista">Cumplimiento 0312</a>
+      <a href="/planes/lista">Planes Anual y Capacitaciones</a>
+      {% if user.rol == 'admin' %}
+      <a href="/usuarios/lista" style="background-color: #152C6B; border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+      {% endif %}
+    </nav>
     <div class="sidebar-footer">
       <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
       <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
@@ -51,6 +46,7 @@
             <th style="padding: 15px; text-align: left;">Correo</th>
             <th style="padding: 15px; text-align: left;">Rol</th>
             <th style="padding: 15px; text-align: left;">Estado</th>
+            <th style="padding: 15px; text-align: center;">Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -67,7 +63,19 @@
               {% if u.activo %}
                 <span style="color: #65A30D; font-weight: bold;">● Activo</span>
               {% else %}
-                <span style="color: #DC2626; font-weight: bold;">● Inactivo</span>
+                <span style="color: #DC2626; font-weight: bold;">● Bloqueado</span>
+              {% endif %}
+            </td>
+            <td style="padding: 15px; text-align: center;">
+              {% if user.rol == 'admin' and u.id != user.id %}
+              <form method="post" action="/usuarios/bloquear/{{ u.id }}" style="display: inline;">
+                <button type="submit" style="background: #FEF3C7; color: #92400E; border: none; padding: 6px 10px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+                  {% if u.activo %}🔒 Bloquear{% else %}🔓 Activar{% endif %}
+                </button>
+              </form>
+              <form method="post" action="/usuarios/eliminar/{{ u.id }}" style="display: inline;" onsubmit="return confirm('¿Estás seguro de eliminar este usuario? Esta acción no se puede deshacer.');">
+                <button type="submit" style="background: #FEE2E2; color: #991B1B; border: none; padding: 6px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-left: 5px;">🗑️ Eliminar</button>
+              </form>
               {% endif %}
             </td>
           </tr>
