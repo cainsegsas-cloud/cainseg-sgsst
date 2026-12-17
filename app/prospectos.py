@@ -74,3 +74,15 @@ def guardar_prospecto(
     db.add(nuevo_prospecto)
     db.commit()
     return RedirectResponse(url="/prospectos/lista", status_code=302)
+
+# 4. Ruta para ELIMINAR un prospecto (solo admin)
+@router.post("/prospectos/eliminar/{prospecto_id}", response_class=HTMLResponse)
+def eliminar_prospecto(prospecto_id: int, request: Request, db: Session = Depends(get_db)):
+    user = obtener_usuario(request, db)
+    if not user or user.rol != 'admin':
+        return RedirectResponse(url="/prospectos/lista", status_code=302)
+    
+    db.query(Prospecto).filter(Prospecto.id == prospecto_id).delete()
+    db.commit()
+    
+    return RedirectResponse(url="/prospectos/lista", status_code=302)

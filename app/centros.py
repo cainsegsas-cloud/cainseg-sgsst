@@ -70,3 +70,15 @@ def guardar_centro(
     db.add(nuevo_centro)
     db.commit()
     return RedirectResponse(url="/centros/lista", status_code=302)
+
+# 4. Ruta para ELIMINAR un centro de trabajo (solo admin)
+@router.post("/centros/eliminar/{centro_id}", response_class=HTMLResponse)
+def eliminar_centro(centro_id: int, request: Request, db: Session = Depends(get_db)):
+    user = obtener_usuario(request, db)
+    if not user or user.rol != 'admin':
+        return RedirectResponse(url="/centros/lista", status_code=302)
+    
+    db.query(CentroTrabajo).filter(CentroTrabajo.id == centro_id).delete()
+    db.commit()
+    
+    return RedirectResponse(url="/centros/lista", status_code=302)

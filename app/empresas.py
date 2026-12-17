@@ -131,3 +131,17 @@ def guardar_edicion_empresa(
     
     db.commit()
     return RedirectResponse(url="/empresas/lista", status_code=302)
+
+# 6. Ruta para ELIMINAR una empresa (solo admin)
+@router.post("/empresas/eliminar/{empresa_id}", response_class=HTMLResponse)
+def eliminar_empresa(empresa_id: int, request: Request, db: Session = Depends(get_db)):
+    user = obtener_usuario(request, db)
+    if not user or user.rol != 'admin':
+        return RedirectResponse(url="/empresas/lista", status_code=302)
+    
+    # Nota: si la empresa tiene centros/empleados, habría que borrarlos en cascada.
+    # Por ahora solo borramos la empresa.
+    db.query(Empresa).filter(Empresa.id == empresa_id).delete()
+    db.commit()
+    
+    return RedirectResponse(url="/empresas/lista", status_code=302)

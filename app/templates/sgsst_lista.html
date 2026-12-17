@@ -18,6 +18,8 @@
       <a href="/comisiones/lista">Comisiones</a>
       <a href="/cursos/lista">Cursos y Capacitaciones</a>
       <a href="/sgsst/lista" style="background-color: #152C6B;">Registros SG-SST</a>
+      <a href="/cumplimiento/lista">Cumplimiento 0312</a>
+<a href="/planes/lista">Planes Anual y Capacitaciones</a>
       {% if user.rol == 'admin' %}
       <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
       {% endif %}
@@ -49,6 +51,7 @@
               <th style="padding: 15px; text-align: left;">Tipo</th>
               <th style="padding: 15px; text-align: left;">Título</th>
               <th style="padding: 15px; text-align: left;">Descripción</th>
+              <th style="padding: 15px; text-align: center;">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -60,6 +63,13 @@
               </td>
               <td style="padding: 15px; font-weight: 600;">{{ r.titulo }}</td>
               <td style="padding: 15px;">{{ r.descripcion[:50] }}...</td>
+              <td style="padding: 15px; text-align: center;">
+                {% if user.rol == 'admin' %}
+                <form method="post" action="/sgsst/eliminar/{{ r.id }}" style="display: inline;" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                  <button type="submit" style="background: #FEE2E2; color: #991B1B; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; cursor: pointer;">🗑️ Eliminar</button>
+                </form>
+                {% endif %}
+              </td>
             </tr>
             {% endfor %}
           </tbody>

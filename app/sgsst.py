@@ -68,3 +68,15 @@ def guardar_registro(
     db.add(nuevo_registro)
     db.commit()
     return RedirectResponse(url="/sgsst/lista", status_code=302)
+
+# 4. Ruta para ELIMINAR un registro SG-SST (solo admin)
+@router.post("/sgsst/eliminar/{registro_id}", response_class=HTMLResponse)
+def eliminar_registro(registro_id: int, request: Request, db: Session = Depends(get_db)):
+    user = obtener_usuario(request, db)
+    if not user or user.rol != 'admin':
+        return RedirectResponse(url="/sgsst/lista", status_code=302)
+    
+    db.query(RegistroSGSST).filter(RegistroSGSST.id == registro_id).delete()
+    db.commit()
+    
+    return RedirectResponse(url="/sgsst/lista", status_code=302)

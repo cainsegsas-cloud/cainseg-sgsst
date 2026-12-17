@@ -220,3 +220,15 @@ class RespuestaEstandar(Base):
     documento_soporte = Column(String, nullable=True)
     observacion = Column(String, nullable=True)
     created_at = Column(DateTime, server_default=func.now())
+
+class PlanActividad(Base):
+    __tablename__ = "plan_actividades"
+
+    id = Column(Integer, primary_key=True, index=True)
+    empresa_id = Column(Integer, ForeignKey("empresas.id"), nullable=False)
+    tipo_plan = Column(String, nullable=False)
+    mes = Column(String, nullable=False)
+    actividad = Column(String, nullable=False)
+    estado = Column(String, default="Pendiente")
+    asesor_id = Column(Integer, ForeignKey("usuarios.id"), nullable=True)
+    created_at = Column(DateTime, server_default=func.now())

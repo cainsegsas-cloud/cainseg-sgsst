@@ -76,3 +76,15 @@ def guardar_documento(
     db.add(nuevo_doc)
     db.commit()
     return RedirectResponse(url="/documentos/lista", status_code=302)
+
+# 4. Ruta para ELIMINAR un documento (solo admin)
+@router.post("/documentos/eliminar/{documento_id}", response_class=HTMLResponse)
+def eliminar_documento(documento_id: int, request: Request, db: Session = Depends(get_db)):
+    user = obtener_usuario(request, db)
+    if not user or user.rol != 'admin':
+        return RedirectResponse(url="/documentos/lista", status_code=302)
+    
+    db.query(DocumentoEmpresa).filter(DocumentoEmpresa.id == documento_id).delete()
+    db.commit()
+    
+    return RedirectResponse(url="/documentos/lista", status_code=302)

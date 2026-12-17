@@ -95,3 +95,15 @@ def guardar_empleado(
     db.add(nuevo_empleado)
     db.commit()
     return RedirectResponse(url="/empleados/lista", status_code=302)
+
+# 4. Ruta para ELIMINAR un empleado (solo admin)
+@router.post("/empleados/eliminar/{empleado_id}", response_class=HTMLResponse)
+def eliminar_empleado(empleado_id: int, request: Request, db: Session = Depends(get_db)):
+    user = obtener_usuario(request, db)
+    if not user or user.rol != 'admin':
+        return RedirectResponse(url="/empleados/lista", status_code=302)
+    
+    db.query(Empleado).filter(Empleado.id == empleado_id).delete()
+    db.commit()
+    
+    return RedirectResponse(url="/empleados/lista", status_code=302)

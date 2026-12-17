@@ -16,14 +16,10 @@
       <a href="/tickets/lista">Tickets</a>
       <a href="/prospectos/lista" style="background-color: #152C6B;">Prospectos (CRM)</a>
       <a href="/comisiones/lista">Comisiones</a>
-      <a href="#">Cursos y Capacitaciones</a>
+      <a href="/cursos/lista">Cursos y Capacitaciones</a>
       <a href="/sgsst/lista">Registros SG-SST</a>
-<a href="/cumplimiento/lista">Cumplimiento 0312</a>
-      
-      
-      
-      
-      
+      <a href="/cumplimiento/lista">Cumplimiento 0312</a>
+<a href="/planes/lista">Planes Anual y Capacitaciones</a>
       {% if user.rol == 'admin' %}
       <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
       {% endif %}
@@ -55,6 +51,7 @@
               <th style="padding: 15px; text-align: left;">Contacto</th>
               <th style="padding: 15px; text-align: left;">Teléfono</th>
               <th style="padding: 15px; text-align: left;">Estado</th>
+              <th style="padding: 15px; text-align: center;">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -65,6 +62,13 @@
               <td style="padding: 15px;">{{ p.telefono or 'N/A' }}</td>
               <td style="padding: 15px;">
                 <span style="background: #DBEAFE; color: #1E40AF; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">{{ p.estado }}</span>
+              </td>
+              <td style="padding: 15px; text-align: center;">
+                {% if user.rol == 'admin' %}
+                <form method="post" action="/prospectos/eliminar/{{ p.id }}" style="display: inline;" onsubmit="return confirm('¿Estás seguro de eliminar este prospecto?');">
+                  <button type="submit" style="background: #FEE2E2; color: #991B1B; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; cursor: pointer;">🗑️ Eliminar</button>
+                </form>
+                {% endif %}
               </td>
             </tr>
             {% endfor %}

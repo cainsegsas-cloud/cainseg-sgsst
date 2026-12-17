@@ -18,12 +18,8 @@
       <a href="/comisiones/lista">Comisiones</a>
       <a href="/cursos/lista" style="background-color: #152C6B;">Cursos y Capacitaciones</a>
       <a href="/sgsst/lista">Registros SG-SST</a>
-<a href="/cumplimiento/lista">Cumplimiento 0312</a>
-      
-      
-      
-      
-      
+      <a href="/cumplimiento/lista">Cumplimiento 0312</a>
+<a href="/planes/lista">Planes Anual y Capacitaciones</a>
       {% if user.rol == 'admin' %}
       <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
       {% endif %}
@@ -58,7 +54,14 @@
             <p><strong>Duración:</strong> {{ c.duracion or 'No especificada' }}</p>
             <p style="font-size: 20px; font-weight: bold; color: #65A30D;">${{ "{:,.0f}".format(c.precio) }}</p>
           </div>
-          <a href="/cursos/inscribir/{{ c.id }}" class="btn-primary" style="display: block; text-align: center; text-decoration: none; margin-top: 15px; background-color: #65A30D;">Inscribir Participante</a>
+          <div>
+            <a href="/cursos/inscribir/{{ c.id }}" class="btn-primary" style="display: block; text-align: center; text-decoration: none; margin-top: 15px; background-color: #65A30D;">Inscribir Participante</a>
+            {% if user.rol == 'admin' %}
+            <form method="post" action="/cursos/eliminar/{{ c.id }}" style="display: inline;" onsubmit="return confirm('¿Estás seguro de eliminar este curso?');">
+              <button type="submit" style="width: 100%; background: #FEE2E2; color: #991B1B; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 8px;">🗑️ Eliminar Curso</button>
+            </form>
+            {% endif %}
+          </div>
         </div>
         {% endfor %}
       </div>

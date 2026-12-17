@@ -12,18 +12,14 @@
       <a href="/centros/lista">Centros de trabajo</a>
       <a href="/empleados/lista" style="background-color: #152C6B;">Empleados</a>
       <a href="/examenes/todos">Exámenes ocupacionales</a>
-      <a href="#">Documentos</a>
+      <a href="/documentos/lista">Documentos</a>
       <a href="/tickets/lista">Tickets</a>
-      <a href="#">Prospectos (CRM)</a>
+      <a href="/prospectos/lista">Prospectos (CRM)</a>
       <a href="/comisiones/lista">Comisiones</a>
-      <a href="#">Cursos y Capacitaciones</a>
+      <a href="/cursos/lista">Cursos y Capacitaciones</a>
       <a href="/sgsst/lista">Registros SG-SST</a>
-<a href="/cumplimiento/lista">Cumplimiento 0312</a>
-      
-      
-      
-      
-      
+      <a href="/cumplimiento/lista">Cumplimiento 0312</a>
+<a href="/planes/lista">Planes Anual y Capacitaciones</a>
       {% if user.rol == 'admin' %}
       <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
       {% endif %}
@@ -68,7 +64,13 @@
               <td style="padding: 15px;">{{ emp.eps or 'N/A' }}</td>
               <td style="padding: 15px;">{{ emp.arl or 'N/A' }}</td>
               <td style="padding: 15px; text-align: center;">
-                <a href="/examenes/nuevo/{{ emp.id }}" style="color: #1E3A8A; font-weight: bold; text-decoration: none; background: #E0E7FF; padding: 8px 12px; border-radius: 6px;">📄 Subir Examen</a>
+                <a href="/examenes/ver/{{ emp.id }}" style="color: #65A30D; font-weight: bold; text-decoration: none; background: #ECFCCB; padding: 8px 12px; border-radius: 6px; margin-right: 5px;">👁️ Ver Exámenes</a>
+                <a href="/examenes/nuevo/{{ emp.id }}" style="color: #1E3A8A; font-weight: bold; text-decoration: none; background: #E0E7FF; padding: 8px 12px; border-radius: 6px;">📄 Subir</a>
+                {% if user.rol == 'admin' %}
+                <form method="post" action="/empleados/eliminar/{{ emp.id }}" style="display: inline;" onsubmit="return confirm('¿Estás seguro de eliminar este empleado?');">
+                  <button type="submit" style="background: #FEE2E2; color: #991B1B; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-left: 5px;">🗑️ Eliminar</button>
+                </form>
+                {% endif %}
               </td>
             </tr>
             {% endfor %}
