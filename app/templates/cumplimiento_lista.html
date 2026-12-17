@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/empresas/lista">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="/documentos/lista">Documentos</a>
+      <a href="/tickets/lista">Tickets</a>
+      <a href="/prospectos/lista">Prospectos (CRM)</a>
+      <a href="/comisiones/lista">Comisiones</a>
+      <a href="/cursos/lista">Cursos y Capacitaciones</a>
+      <a href="/sgsst/lista">Registros SG-SST</a>
+<a href="/cumplimiento/lista">Cumplimiento 0312</a>
+      <a href="/cumplimiento/lista" style="background-color: #152C6B;">Cumplimiento 0312</a>
+      {% if user.rol == 'admin' %}
+      <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Cumplimiento 0312</h1>
+    <p class="subtitle">Porcentaje de avance de los estándares mínimos por empresa</p>
+
+    {% if empresas|length == 0 %}
+      <div class="card">
+        <p style="text-align: center; color: #6B7280;">Aún no hay empresas registradas.</p>
+      </div>
+    {% else %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+          <thead style="background-color: #1E3A8A; color: white;">
+            <tr>
+              <th style="padding: 15px; text-align: left;">Empresa</th>
+              <th style="padding: 15px; text-align: left;">Empleados</th>
+              <th style="padding: 15px; text-align: left;">Riesgo</th>
+              <th style="padding: 15px; text-align: left;">Última Evaluación</th>
+              <th style="padding: 15px; text-align: left;">% Cumplimiento</th>
+              <th style="padding: 15px; text-align: center;">Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for emp in empresas %}
+            {% set ev = evaluaciones.get(emp.id) %}
+            <tr style="border-bottom: 1px solid #E5E7EB;">
+              <td style="padding: 15px; font-weight: 600;">{{ emp.nombre }}</td>
+              <td style="padding: 15px;">{{ emp.num_empleados }}</td>
+              <td style="padding: 15px;">{{ emp.nivel_riesgo }}</td>
+              <td style="padding: 15px;">{{ ev.fecha_evaluacion if ev else 'Sin evaluar' }}</td>
+              <td style="padding: 15px;">
+                {% if ev %}
+                  <span style="background: {% if ev.porcentaje_total >= 85 %}#D1FAE5; color: #065F46;{% elif ev.porcentaje_total >= 60 %}#FEF3C7; color: #92400E;{% else %}#FEE2E2; color: #991B1B;{% endif %} padding: 5px 10px; border-radius: 6px; font-weight: bold;">
+                    {{ ev.porcentaje_total }}% — {{ ev.estado }}
+                  </span>
+                {% else %}
+                  <span style="color: #9CA3AF;">—</span>
+                {% endif %}
+              </td>
+              <td style="padding: 15px; text-align: center;">
+                <a href="/cumplimiento/evaluar/{{ emp.id }}" style="color: #1E3A8A; font-weight: bold; text-decoration: none; background: #E0E7FF; padding: 8px 12px; border-radius: 6px;">
+                  {% if ev %}Editar Evaluación{% else %}Evaluar{% endif %}
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}

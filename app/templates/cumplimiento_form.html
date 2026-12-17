@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/empresas/lista">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="/documentos/lista">Documentos</a>
+      <a href="/tickets/lista">Tickets</a>
+      <a href="/prospectos/lista">Prospectos (CRM)</a>
+      <a href="/comisiones/lista">Comisiones</a>
+      <a href="/cursos/lista">Cursos y Capacitaciones</a>
+      <a href="/sgsst/lista">Registros SG-SST</a>
+<a href="/cumplimiento/lista">Cumplimiento 0312</a>
+      <a href="/cumplimiento/lista" style="background-color: #152C6B;">Cumplimiento 0312</a>
+      {% if user.rol == 'admin' %}
+      <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Evaluación 0312 — {{ empresa.nombre }}</h1>
+    <p class="subtitle">Marca el cumplimiento de cada estándar mínimo</p>
+
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/cumplimiento/evaluar/{{ empresa.id }}" enctype="multipart/form-data">
+      
+      <div class="card" style="max-width: 400px; margin-bottom: 20px;">
+        <div class="form-group">
+          <label>Año de la evaluación</label>
+          <input type="number" name="anio" required value="{{ evaluacion.anio if evaluacion else 2026 }}" style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px;">
+        </div>
+        <div class="form-group">
+          <label>Fecha de elaboración</label>
+          <input type="date" name="fecha_evaluacion" style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px;">
+        </div>
+      </div>
+
+      {% for ciclo, items in estandares.items() %}
+      <div class="card" style="margin-bottom: 20px;">
+        <h2 style="color: #1E3A8A; text-transform: uppercase; border-bottom: 3px solid #84CC16; padding-bottom: 10px;">
+          Ciclo: {{ ciclo }}
+        </h2>
+        
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background-color: #F3F4F6;">
+              <th style="padding: 10px; text-align: left; width: 5%;">Código</th>
+              <th style="padding: 10px; text-align: left; width: 40%;">Estándar</th>
+              <th style="padding: 10px; text-align: center; width: 10%;">Peso</th>
+              <th style="padding: 10px; text-align: center; width: 10%;">Cumple</th>
+              <th style="padding: 10px; text-align: center; width: 10%;">No Aplica</th>
+              <th style="padding: 10px; text-align: left; width: 15%;">Evidencia (Archivo)</th>
+              <th style="padding: 10px; text-align: left; width: 10%;">Obs.</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items %}
+            <tr style="border-bottom: 1px solid #E5E7EB;">
+              <td style="padding: 10px; font-size: 12px;">{{ item.codigo }}</td>
+              <td style="padding: 10px; font-size: 14px;">{{ item.nombre }}</td>
+              <td style="padding: 10px; text-align: center; font-weight: bold;">{{ item.peso }}%</td>
+              <td style="padding: 10px; text-align: center;">
+                <input type="checkbox" name="cumple_{{ item.codigo }}" {% if respuestas.get(item.codigo) and respuestas[item.codigo].cumple %}checked{% endif %}>
+              </td>
+              <td style="padding: 10px; text-align: center;">
+                <input type="checkbox" name="no_aplica_{{ item.codigo }}" {% if respuestas.get(item.codigo) and respuestas[item.codigo].no_aplica %}checked{% endif %}>
+              </td>
+              <td style="padding: 10px;">
+                <input type="file" name="archivo_{{ item.codigo }}" style="font-size: 12px; width: 100%;">
+              </td>
+              <td style="padding: 10px;">
+                <input type="text" name="obs_{{ item.codigo }}" value="{{ respuestas[item.codigo].observacion if respuestas.get(item.codigo) else '' }}" style="width: 100%; font-size: 12px; padding: 5px;">
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endfor %}
+
+      <button type="submit" class="btn-primary" style="margin-top: 20px; font-size: 18px; padding: 15px;">Guardar Evaluación</button>
+      <a href="/cumplimiento/lista" style="display: block; text-align: center; margin-top: 15px; color: #6B7280; text-decoration: none;">Cancelar</a>
+    </form>
+  </main>
+</div>
+{% endblock %}

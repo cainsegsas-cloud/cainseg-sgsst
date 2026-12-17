@@ -19,6 +19,7 @@ from app.prospectos import router as prospectos_router
 from app.comisiones import router as comisiones_router
 from app.cursos import router as cursos_router
 from app.sgsst import router as sgsst_router
+from app.cumplimiento import router as cumplimiento_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -104,6 +105,7 @@ app.include_router(prospectos_router)
 app.include_router(comisiones_router)
 app.include_router(cursos_router)
 app.include_router(sgsst_router)
+app.include_router(cumplimiento_router)
 @app.get("/logout")
 def logout():
     response = RedirectResponse(url="/login", status_code=302)

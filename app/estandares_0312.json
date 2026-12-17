@@ -1,0 +1,62 @@
+{
+  "planear": [
+    {"codigo": "1.1.1", "nombre": "Responsable del SG-SST", "peso": 0.5, "no_aplica": false},
+    {"codigo": "1.1.2", "nombre": "Responsabilidades en el SG-SST", "peso": 0.5, "no_aplica": false},
+    {"codigo": "1.1.3", "nombre": "Asignación de recursos para el SG-SST", "peso": 0.5, "no_aplica": false},
+    {"codigo": "1.1.4", "nombre": "Afiliación al Sistema General de Riesgos Laborales", "peso": 0.5, "no_aplica": false},
+    {"codigo": "1.1.5", "nombre": "Pago de pensión de trabajadores de alto riesgo", "peso": 0.5, "no_aplica": false},
+    {"codigo": "1.1.6", "nombre": "Conformación del COPASST", "peso": 0.5, "no_aplica": false},
+    {"codigo": "1.1.7", "nombre": "Capacitación del COPASST", "peso": 0.5, "no_aplica": false},
+    {"codigo": "1.1.8", "nombre": "Conformación del Comité de Convivencia Laboral", "peso": 0.5, "no_aplica": false},
+    {"codigo": "1.2.1", "nombre": "Programa de capacitación en prevención y promoción", "peso": 2.0, "no_aplica": false},
+    {"codigo": "1.2.2", "nombre": "Capacitación, inducción y reinducción en SG-SST", "peso": 2.0, "no_aplica": false},
+    {"codigo": "1.2.3", "nombre": "Responsables del SG-SST con curso de 50 horas", "peso": 2.0, "no_aplica": false},
+    {"codigo": "2.1.1", "nombre": "Política de Seguridad y Salud en el Trabajo", "peso": 1.0, "no_aplica": false},
+    {"codigo": "2.2.1", "nombre": "Objetivos del SG-SST", "peso": 1.0, "no_aplica": false},
+    {"codigo": "2.3.1", "nombre": "Evaluación inicial del SG-SST", "peso": 1.0, "no_aplica": false},
+    {"codigo": "2.4.1", "nombre": "Plan Anual de Trabajo en SST", "peso": 2.0, "no_aplica": false},
+    {"codigo": "2.5.1", "nombre": "Archivo y conservación de documentos del SG-SST", "peso": 1.0, "no_aplica": false},
+    {"codigo": "2.6.1", "nombre": "Rendición de cuentas sobre el desempeño del SG-SST", "peso": 1.0, "no_aplica": false},
+    {"codigo": "2.7.1", "nombre": "Matriz legal en Seguridad y Salud en el Trabajo", "peso": 1.0, "no_aplica": false},
+    {"codigo": "2.8.1", "nombre": "Mecanismos de comunicación del SG-SST", "peso": 1.0, "no_aplica": false},
+    {"codigo": "3.1.1", "nombre": "Evaluación y selección de proveedores y contratistas", "peso": 1.0, "no_aplica": true},
+    {"codigo": "3.2.1", "nombre": "Gestión de la seguridad y salud en el trabajo con contratistas", "peso": 1.0, "no_aplica": true}
+  ],
+  "hacer": [
+    {"codigo": "4.1.1", "nombre": "Metodología para la identificación de peligros y valoración de riesgos", "peso": 4.0, "no_aplica": false},
+    {"codigo": "4.1.2", "nombre": "Identificación de peligros y valoración de riesgos", "peso": 4.0, "no_aplica": false},
+    {"codigo": "4.1.3", "nombre": "Identificación de sustancias carcinógenas", "peso": 3.0, "no_aplica": false},
+    {"codigo": "4.1.4", "nombre": "Realización de mediciones ambientales", "peso": 4.0, "no_aplica": false},
+    {"codigo": "4.1.5", "nombre": "Comunicación de peligros y riesgos a los trabajadores", "peso": 3.0, "no_aplica": false},
+    {"codigo": "4.2.1", "nombre": "Implementación de medidas de prevención y control", "peso": 2.5, "no_aplica": false},
+    {"codigo": "4.2.2", "nombre": "Verificación de la aplicación de las medidas de control", "peso": 2.5, "no_aplica": false},
+    {"codigo": "4.2.3", "nombre": "Elaboración de procedimientos seguros", "peso": 2.5, "no_aplica": false},
+    {"codigo": "4.2.4", "nombre": "Programa de mantenimiento preventivo", "peso": 2.5, "no_aplica": false},
+    {"codigo": "4.2.5", "nombre": "Mantenimiento periódico de instalaciones, equipos y herramientas", "peso": 2.5, "no_aplica": false},
+    {"codigo": "4.2.6", "nombre": "Entrega de Elementos de Protección Personal (EPP)", "peso": 2.5, "no_aplica": false},
+    {"codigo": "4.2.7", "nombre": "Capacitación en el uso de EPP", "peso": 2.5, "no_aplica": false},
+    {"codigo": "4.3.1", "nombre": "Gestión de la salud: evaluación médica ocupacional", "peso": 2.0, "no_aplica": false},
+    {"codigo": "4.3.2", "nombre": "Programa de vigilancia epidemiológica", "peso": 2.0, "no_aplica": false},
+    {"codigo": "4.3.3", "nombre": "Ausentismo laboral", "peso": 2.0, "no_aplica": false},
+    {"codigo": "4.3.4", "nombre": "Capacitación en prevención de riesgos", "peso": 2.0, "no_aplica": false},
+    {"codigo": "4.3.5", "nombre": "Investigación de accidentes e incidentes de trabajo", "peso": 2.0, "no_aplica": false},
+    {"codigo": "4.3.6", "nombre": "Registro de accidentes e incidentes", "peso": 2.0, "no_aplica": false},
+    {"codigo": "4.3.7", "nombre": "Plan de prevención y respuesta ante emergencias", "peso": 2.0, "no_aplica": false},
+    {"codigo": "4.3.8", "nombre": "Conformación de la brigada de emergencias", "peso": 2.0, "no_aplica": false},
+    {"codigo": "4.3.9", "nombre": "Simulacros de emergencia", "peso": 2.0, "no_aplica": false},
+    {"codigo": "5.1.1", "nombre": "Plan de Prevención y Respuesta ante Emergencias", "peso": 5.0, "no_aplica": false},
+    {"codigo": "5.1.2", "nombre": "Brigada de prevención y respuesta ante emergencias", "peso": 5.0, "no_aplica": false}
+  ],
+"verificar": [
+  {"codigo": "6.1.1", "nombre": "Definición de indicadores del SG-SST", "peso": 1.25, "no_aplica": false},
+  {"codigo": "6.1.2", "nombre": "Auditoría anual del SG-SST", "peso": 1.25, "no_aplica": false},
+  {"codigo": "6.1.3", "nombre": "Revisión anual por la alta dirección", "peso": 1.25, "no_aplica": false},
+  {"codigo": "6.1.4", "nombre": "Planificación de auditoría con el COPASST", "peso": 1.25, "no_aplica": false}
+],
+"actuar": [
+  {"codigo": "7.1.1", "nombre": "Definición de acciones preventivas y correctivas", "peso": 2.5, "no_aplica": false},
+  {"codigo": "7.1.2", "nombre": "Acciones de mejora conforme a la revisión de la alta dirección", "peso": 2.5, "no_aplica": false},
+  {"codigo": "7.1.3", "nombre": "Acciones de mejora con base en investigaciones de accidentes", "peso": 2.5, "no_aplica": false},
+  {"codigo": "7.1.4", "nombre": "Plan de mejoramiento", "peso": 2.5, "no_aplica": false}
+]
+}

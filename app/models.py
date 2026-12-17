@@ -195,3 +195,28 @@ class HistorialTicket(Base):
     realizado_por_id = Column(Integer, ForeignKey("usuarios.id"), nullable=False)
     comentario = Column(String, nullable=True)
     created_at = Column(DateTime, server_default=func.now())
+
+class Evaluacion0312(Base):
+    __tablename__ = "evaluaciones_0312"
+
+    id = Column(Integer, primary_key=True, index=True)
+    empresa_id = Column(Integer, ForeignKey("empresas.id"), nullable=False)
+    anio = Column(Integer, nullable=False)
+    fecha_evaluacion = Column(String, nullable=True)
+    porcentaje_total = Column(Integer, default=0)
+    estado = Column(String, default="Crítico")
+    evaluado_por_id = Column(Integer, ForeignKey("usuarios.id"), nullable=False)
+    created_at = Column(DateTime, server_default=func.now())
+
+class RespuestaEstandar(Base):
+    __tablename__ = "respuestas_estandar"
+
+    id = Column(Integer, primary_key=True, index=True)
+    evaluacion_id = Column(Integer, ForeignKey("evaluaciones_0312.id"), nullable=False)
+    codigo_estandar = Column(String, nullable=False)
+    ciclo = Column(String, nullable=False)  # Planear, Hacer, Verificar, Actuar
+    cumple = Column(Boolean, default=False)
+    no_aplica = Column(Boolean, default=False)
+    documento_soporte = Column(String, nullable=True)
+    observacion = Column(String, nullable=True)
+    created_at = Column(DateTime, server_default=func.now())
