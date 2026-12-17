@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 
-SECRET_KEY = "cainseg-sas-cambiar-en-produccion-2024"
+SECRET_KEY = "VALOSEG-sas-cambiar-en-produccion-2024"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 480
 

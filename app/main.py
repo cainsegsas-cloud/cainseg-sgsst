@@ -22,17 +22,17 @@ from app.planes import router as planes_router
 
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Cainseg SAS - SG-SST")
+app = FastAPI(title="VALOSEG - SG-SST")
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 templates = Jinja2Templates(directory="app/templates")
 
 def crear_admin_inicial():
     db = next(get_db())
-    if not db.query(Usuario).filter(Usuario.email == "admin@cainseg.com").first():
+    if not db.query(Usuario).filter(Usuario.email == "admin@VALOSEG.com").first():
         admin = Usuario(
-            nombre="Administrador Cainseg",
-            email="admin@cainseg.com",
-            password_hash=hash_password("Cainseg2024*"),
+            nombre="Administrador VALOSEG",
+            email="admin@VALOSEG.com",
+            password_hash=hash_password("VALOSEG2024*"),
             rol="admin",
         )
         db.add(admin)
