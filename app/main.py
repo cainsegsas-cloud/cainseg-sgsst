@@ -106,6 +106,16 @@ app.include_router(comisiones_router)
 app.include_router(cursos_router)
 app.include_router(sgsst_router)
 app.include_router(cumplimiento_router)
+@app.get("/test_upload", response_class=HTMLResponse)
+def test_upload_form(request: Request):
+    return templates.TemplateResponse("test_upload.html", {"request": request})
+
+@app.post("/test_upload")
+async def test_upload_post(request: Request):
+    form_data = await request.form()
+    archivo = form_data.get("mi_archivo")
+    print("DEBUG TEST UPLOAD:", archivo, type(archivo))
+    return {"mensaje": "Prueba recibida", "archivo": str(archivo)}
 @app.get("/logout")
 def logout():
     response = RedirectResponse(url="/login", status_code=302)

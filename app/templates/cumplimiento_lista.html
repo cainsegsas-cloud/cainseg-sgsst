@@ -18,7 +18,6 @@
       <a href="/comisiones/lista">Comisiones</a>
       <a href="/cursos/lista">Cursos y Capacitaciones</a>
       <a href="/sgsst/lista">Registros SG-SST</a>
-<a href="/cumplimiento/lista">Cumplimiento 0312</a>
       <a href="/cumplimiento/lista" style="background-color: #152C6B;">Cumplimiento 0312</a>
       {% if user.rol == 'admin' %}
       <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
@@ -73,6 +72,11 @@
                 <a href="/cumplimiento/evaluar/{{ emp.id }}" style="color: #1E3A8A; font-weight: bold; text-decoration: none; background: #E0E7FF; padding: 8px 12px; border-radius: 6px;">
                   {% if ev %}Editar Evaluación{% else %}Evaluar{% endif %}
                 </a>
+                {% if user.rol == 'admin' and ev %}
+                <form method="post" action="/cumplimiento/eliminar/{{ ev.id }}" style="display: inline;" onsubmit="return confirm('¿Estás seguro de eliminar esta evaluación? Esta acción no se puede deshacer.');">
+                  <button type="submit" style="background: #FEE2E2; color: #991B1B; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-left: 5px;">🗑️ Eliminar</button>
+                </form>
+                {% endif %}
               </td>
             </tr>
             {% endfor %}
