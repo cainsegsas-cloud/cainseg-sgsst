@@ -64,12 +64,17 @@ def form_evaluar(empresa_id: int, request: Request, db: Session = Depends(get_db
         for r in db.query(RespuestaEstandar).filter(RespuestaEstandar.evaluacion_id == evaluacion.id).all():
             respuestas[r.codigo_estandar] = r
     
+    # Validación de "No Aplica" según la norma:
+    # Solo aplica para empresas con menos de 50 trabajadores y riesgo I, II o III
+    permite_no_aplica = (empresa.num_empleados < 50 and empresa.nivel_riesgo in ["I", "II", "III"])
+    
     return templates.TemplateResponse("cumplimiento_form.html", {
         "request": request, "user": user, "empresa": empresa, 
-        "estandares": estandares, "evaluacion": evaluacion, "respuestas": respuestas, "error": None
+        "estandares": estandares, "evaluacion": evaluacion, "respuestas": respuestas,
+        "permite_no_aplica": permite_no_aplica, "error": None
     })
 
-# 3. Guardar evaluación CON SOPORTE DE ARCHIVOS
+# 3. Guardar evaluación
 @router.post("/cumplimiento/evaluar/{empresa_id}", response_class=HTMLResponse)
 async def guardar_evaluacion(
     empresa_id: int,

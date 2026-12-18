@@ -25,6 +25,7 @@ class Empresa(Base):
     vigia_global_id = Column(Integer, ForeignKey("usuarios.id"), nullable=True)
     activa = Column(Boolean, default=True)
     created_at = Column(DateTime, server_default=func.now())
+
 class CentroTrabajo(Base):
     __tablename__ = "centros_trabajo"
 
@@ -36,61 +37,49 @@ class CentroTrabajo(Base):
     vigia_id = Column(Integer, ForeignKey("usuarios.id"), nullable=True)
     activo = Column(Boolean, default=True)
     created_at = Column(DateTime, server_default=func.now())
+
 class Empleado(Base):
     __tablename__ = "empleados"
 
     id = Column(Integer, primary_key=True, index=True)
     empresa_id = Column(Integer, ForeignKey("empresas.id"), nullable=False)
     centro_trabajo_id = Column(Integer, ForeignKey("centros_trabajo.id"), nullable=False)
-    
-    # Datos personales
     nombre_completo = Column(String, nullable=False)
     tipo_documento = Column(String, nullable=False)
     numero_documento = Column(String, unique=True, index=True, nullable=False)
     fecha_nacimiento = Column(String, nullable=True)
     sexo = Column(String, nullable=True)
-    
-    # Contacto
     direccion = Column(String, nullable=True)
     barrio = Column(String, nullable=True)
     localidad = Column(String, nullable=True)
     celular = Column(String, nullable=True)
-    
-    # Datos laborales
     cargo = Column(String, nullable=True)
     tipo_contrato = Column(String, nullable=True)
     fecha_ingreso = Column(String, nullable=True)
     arl = Column(String, nullable=True)
     eps = Column(String, nullable=True)
-    
-    # Contacto de emergencia
     nombre_contacto = Column(String, nullable=True)
     parentesco = Column(String, nullable=True)
     celular_contacto = Column(String, nullable=True)
-
-    # Perfil sociodemográfico
     nivel_educativo = Column(String, nullable=True)
     estrato = Column(Integer, nullable=True)
     etnia = Column(String, nullable=True)
-    
     activo = Column(Boolean, default=True)
     created_at = Column(DateTime, server_default=func.now())
 
 class ExamenOcupacional(Base):
-
     __tablename__ = "examenes_ocupacionales"
 
     id = Column(Integer, primary_key=True, index=True)
     empleado_id = Column(Integer, ForeignKey("empleados.id"), nullable=False)
-    tipo = Column(String, nullable=False)  # ingreso, periódico, egreso
+    tipo = Column(String, nullable=False)
     fecha_examen = Column(String, nullable=False)
     fecha_vencimiento = Column(String, nullable=True)
-    concepto = Column(String, nullable=True) # apto, con restricciones, no apto
-    archivo = Column(String, nullable=True)  # Aquí guardaremos la ruta del PDF
+    concepto = Column(String, nullable=True)
+    archivo = Column(String, nullable=True)
     created_at = Column(DateTime, server_default=func.now())
 
 class DocumentoEmpresa(Base):
-
     __tablename__ = "documentos_empresa"
 
     id = Column(Integer, primary_key=True, index=True)
@@ -107,11 +96,21 @@ class Ticket(Base):
     id = Column(Integer, primary_key=True, index=True)
     empresa_id = Column(Integer, ForeignKey("empresas.id"), nullable=False)
     creado_por_id = Column(Integer, ForeignKey("usuarios.id"), nullable=False)
-    tipo = Column(String, nullable=False) # accidente, enfermedad, solicitud
+    tipo = Column(String, nullable=False)
     descripcion = Column(String, nullable=False)
-    estado = Column(String, default="Abierto") # Abierto, Asignado, En Proceso, Resuelto, Cerrado
-    nivel_requerido = Column(String, nullable=True) # 1, 2 o 3 (lo asigna el admin)
+    estado = Column(String, default="Abierto")
+    nivel_requerido = Column(String, nullable=True)
     asesor_asignado_id = Column(Integer, ForeignKey("usuarios.id"), nullable=True)
+    created_at = Column(DateTime, server_default=func.now())
+
+class HistorialTicket(Base):
+    __tablename__ = "historial_tickets"
+
+    id = Column(Integer, primary_key=True, index=True)
+    ticket_id = Column(Integer, ForeignKey("tickets.id"), nullable=False)
+    accion = Column(String, nullable=False)
+    realizado_por_id = Column(Integer, ForeignKey("usuarios.id"), nullable=False)
+    comentario = Column(String, nullable=True)
     created_at = Column(DateTime, server_default=func.now())
 
 class Prospecto(Base):
@@ -125,7 +124,7 @@ class Prospecto(Base):
     telefono = Column(String, nullable=True)
     email = Column(String, nullable=True)
     num_empleados = Column(Integer, nullable=True)
-    estado = Column(String, default="Nuevo") # Nuevo, Valoración, Estudio, Cotización, Ganado, Perdido
+    estado = Column(String, default="Nuevo")
     created_at = Column(DateTime, server_default=func.now())
 
 class ActividadProspecto(Base):
@@ -133,9 +132,9 @@ class ActividadProspecto(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     prospecto_id = Column(Integer, ForeignKey("prospectos.id"), nullable=False)
-    tipo = Column(String, nullable=False) # llamada, visita, estudio, cotizacion
+    tipo = Column(String, nullable=False)
     descripcion = Column(String, nullable=True)
-    archivo = Column(String, nullable=True) # Para subir el estudio o la cotización
+    archivo = Column(String, nullable=True)
     created_at = Column(DateTime, server_default=func.now())
 
 class Comision(Base):
@@ -146,9 +145,9 @@ class Comision(Base):
     prospecto_id = Column(Integer, ForeignKey("prospectos.id"), nullable=True)
     empresa_id = Column(Integer, ForeignKey("empresas.id"), nullable=True)
     monto_contrato = Column(Integer, nullable=False)
-    porcentaje = Column(Integer, nullable=False) # Ej: 10 para 10%
+    porcentaje = Column(Integer, nullable=False)
     monto_comision = Column(Integer, nullable=False)
-    estado = Column(String, default="Pendiente") # Pendiente, Pagada
+    estado = Column(String, default="Pendiente")
     created_at = Column(DateTime, server_default=func.now())
 
 class Curso(Base):
@@ -158,7 +157,7 @@ class Curso(Base):
     nombre = Column(String, nullable=False)
     descripcion = Column(String, nullable=True)
     precio = Column(Integer, nullable=False)
-    duracion = Column(String, nullable=True) # Ej: "50 horas", "2 días"
+    duracion = Column(String, nullable=True)
     activo = Column(Boolean, default=True)
     created_at = Column(DateTime, server_default=func.now())
 
@@ -171,7 +170,7 @@ class InscripcionCurso(Base):
     documento = Column(String, nullable=True)
     telefono = Column(String, nullable=True)
     email = Column(String, nullable=True)
-    estado = Column(String, default="Inscrito") # Inscrito, Aprobado, Reprobado
+    estado = Column(String, default="Inscrito")
     created_at = Column(DateTime, server_default=func.now())
 
 class RegistroSGSST(Base):
@@ -180,20 +179,10 @@ class RegistroSGSST(Base):
     id = Column(Integer, primary_key=True, index=True)
     empresa_id = Column(Integer, ForeignKey("empresas.id"), nullable=False)
     creado_por_id = Column(Integer, ForeignKey("usuarios.id"), nullable=False)
-    tipo_registro = Column(String, nullable=False) # Matriz Riesgos, Inspeccion, Plan Emergencia, Indicador, Accidente
+    tipo_registro = Column(String, nullable=False)
     titulo = Column(String, nullable=False)
     descripcion = Column(String, nullable=False)
     fecha = Column(String, nullable=True)
-    created_at = Column(DateTime, server_default=func.now())
-
-class HistorialTicket(Base):
-    __tablename__ = "historial_tickets"
-
-    id = Column(Integer, primary_key=True, index=True)
-    ticket_id = Column(Integer, ForeignKey("tickets.id"), nullable=False)
-    accion = Column(String, nullable=False) # Creado, Asignado, Resuelto
-    realizado_por_id = Column(Integer, ForeignKey("usuarios.id"), nullable=False)
-    comentario = Column(String, nullable=True)
     created_at = Column(DateTime, server_default=func.now())
 
 class Evaluacion0312(Base):
@@ -214,7 +203,7 @@ class RespuestaEstandar(Base):
     id = Column(Integer, primary_key=True, index=True)
     evaluacion_id = Column(Integer, ForeignKey("evaluaciones_0312.id"), nullable=False)
     codigo_estandar = Column(String, nullable=False)
-    ciclo = Column(String, nullable=False)  # Planear, Hacer, Verificar, Actuar
+    ciclo = Column(String, nullable=False)
     cumple = Column(Boolean, default=False)
     no_aplica = Column(Boolean, default=False)
     documento_soporte = Column(String, nullable=True)
@@ -231,4 +220,20 @@ class PlanActividad(Base):
     actividad = Column(String, nullable=False)
     estado = Column(String, default="Pendiente")
     asesor_id = Column(Integer, ForeignKey("usuarios.id"), nullable=True)
+    archivo = Column(String, nullable=True)
+    created_at = Column(DateTime, server_default=func.now())
+
+class CasoAccidente(Base):
+    __tablename__ = "casos_accidente"
+
+    id = Column(Integer, primary_key=True, index=True)
+    empresa_id = Column(Integer, ForeignKey("empresas.id"), nullable=False)
+    ticket_id = Column(Integer, ForeignKey("tickets.id"), nullable=True)
+    tipo = Column(String, nullable=False)  # Accidente, Incidente, Enfermedad
+    fecha = Column(String, nullable=False)
+    descripcion = Column(String, nullable=False)
+    gravedad = Column(String, nullable=True)  # Leve, Grave, Mortal
+    dias_perdidos = Column(Integer, default=0)
+    archivo = Column(String, nullable=True)
+    creado_por_id = Column(Integer, ForeignKey("usuarios.id"), nullable=False)
     created_at = Column(DateTime, server_default=func.now())

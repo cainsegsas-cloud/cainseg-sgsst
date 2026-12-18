@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Cainseg SAS</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/empresas/lista">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista" style="background-color: #152C6B;">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="/documentos/lista">Documentos</a>
+      <a href="/tickets/lista">Tickets</a>
+      <a href="/prospectos/lista">Prospectos (CRM)</a>
+      <a href="/comisiones/lista">Comisiones</a>
+      <a href="/cursos/lista">Cursos y Capacitaciones</a>
+      
+      <a href="/cumplimiento/lista">Cumplimiento 0312</a>
+      <a href="/planes/lista">Planes Anual y Capacitaciones</a>
+<a href="/accidentes/lista">Accidentalidad e Incidentalidad</a>
+      {% if user.rol == 'admin' %}
+      <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Editar Empleado</h1>
+    <p class="subtitle">{{ empleado.nombre_completo }}</p>
+
+    <div class="card" style="max-width: 800px;">
+      <form method="post" action="/empleados/editar/{{ empleado.id }}">
+        
+        <h3 style="color: #1E3A8A; border-bottom: 2px solid #E5E7EB; padding-bottom: 5px;">1. Ubicación</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+          <div class="form-group">
+            <label>Empresa</label>
+            <select name="empresa_id" required style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 8px;">
+              {% for emp in empresas %}
+              <option value="{{ emp.id }}" {% if empleado.empresa_id == emp.id %}selected{% endif %}>{{ emp.nombre }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Centro de Trabajo (Sede)</label>
+            <select name="centro_trabajo_id" required style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 8px;">
+              {% for c in centros %}
+              <option value="{{ c.id }}" {% if empleado.centro_trabajo_id == c.id %}selected{% endif %}>{{ c.nombre_sede }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <h3 style="color: #1E3A8A; border-bottom: 2px solid #E5E7EB; padding-bottom: 5px;">2. Datos Personales</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+          <div class="form-group">
+            <label>Nombre Completo</label>
+            <input type="text" name="nombre_completo" required value="{{ empleado.nombre_completo }}">
+          </div>
+          <div class="form-group">
+            <label>Tipo de Documento</label>
+            <select name="tipo_documento" required style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 8px;">
+              <option value="CC" {% if empleado.tipo_documento == 'CC' %}selected{% endif %}>Cédula de Ciudadanía</option>
+              <option value="CE" {% if empleado.tipo_documento == 'CE' %}selected{% endif %}>Cédula de Extranjería</option>
+              <option value="TI" {% if empleado.tipo_documento == 'TI' %}selected{% endif %}>Tarjeta de Identidad</option>
+              <option value="PA" {% if empleado.tipo_documento == 'PA' %}selected{% endif %}>Pasaporte</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Número de Documento</label>
+            <input type="text" name="numero_documento" required value="{{ empleado.numero_documento }}">
+          </div>
+          <div class="form-group">
+            <label>Fecha de Nacimiento</label>
+            <input type="date" name="fecha_nacimiento" value="{{ empleado.fecha_nacimiento or '' }}">
+          </div>
+          <div class="form-group">
+            <label>Sexo</label>
+            <select name="sexo" style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 8px;">
+              <option value="">Seleccione...</option>
+              <option value="M" {% if empleado.sexo == 'M' %}selected{% endif %}>Masculino</option>
+              <option value="F" {% if empleado.sexo == 'F' %}selected{% endif %}>Femenino</option>
+              <option value="Otro" {% if empleado.sexo == 'Otro' %}selected{% endif %}>Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <h3 style="color: #1E3A8A; border-bottom: 2px solid #E5E7EB; padding-bottom: 5px;">3. Contacto</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+          <div class="form-group">
+            <label>Dirección</label>
+            <input type="text" name="direccion" value="{{ empleado.direccion or '' }}">
+          </div>
+          <div class="form-group">
+            <label>Barrio</label>
+            <input type="text" name="barrio" value="{{ empleado.barrio or '' }}">
+          </div>
+          <div class="form-group">
+            <label>Localidad</label>
+            <input type="text" name="localidad" value="{{ empleado.localidad or '' }}">
+          </div>
+          <div class="form-group">
+            <label>Celular</label>
+            <input type="text" name="celular" value="{{ empleado.celular or '' }}">
+          </div>
+        </div>
+
+        <h3 style="color: #1E3A8A; border-bottom: 2px solid #E5E7EB; padding-bottom: 5px;">4. Datos Laborales y Seguridad Social</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+          <div class="form-group">
+            <label>Cargo</label>
+            <input type="text" name="cargo" value="{{ empleado.cargo or '' }}">
+          </div>
+          <div class="form-group">
+            <label>Tipo de Contrato</label>
+            <select name="tipo_contrato" style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 8px;">
+              <option value="">Seleccione...</option>
+              <option value="Fijo" {% if empleado.tipo_contrato == 'Fijo' %}selected{% endif %}>Término Fijo</option>
+              <option value="Indefinido" {% if empleado.tipo_contrato == 'Indefinido' %}selected{% endif %}>Término Indefinido</option>
+              <option value="Obra" {% if empleado.tipo_contrato == 'Obra' %}selected{% endif %}>Por Obra o Labor</option>
+              <option value="Prestacion" {% if empleado.tipo_contrato == 'Prestacion' %}selected{% endif %}>Prestación de Servicios</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Fecha de Ingreso</label>
+            <input type="date" name="fecha_ingreso" value="{{ empleado.fecha_ingreso or '' }}">
+          </div>
+          <div class="form-group">
+            <label>ARL</label>
+            <input type="text" name="arl" value="{{ empleado.arl or '' }}">
+          </div>
+          <div class="form-group">
+            <label>EPS</label>
+            <input type="text" name="eps" value="{{ empleado.eps or '' }}">
+          </div>
+        </div>
+
+        <h3 style="color: #1E3A8A; border-bottom: 2px solid #E5E7EB; padding-bottom: 5px;">5. Contacto de Emergencia</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" name="nombre_contacto" value="{{ empleado.nombre_contacto or '' }}">
+          </div>
+          <div class="form-group">
+            <label>Parentesco</label>
+            <input type="text" name="parentesco" value="{{ empleado.parentesco or '' }}">
+          </div>
+          <div class="form-group">
+            <label>Celular</label>
+            <input type="text" name="celular_contacto" value="{{ empleado.celular_contacto or '' }}">
+          </div>
+        </div>
+
+        <h3 style="color: #1E3A8A; border-bottom: 2px solid #E5E7EB; padding-bottom: 5px; margin-top: 20px;">6. Perfil Sociodemográfico</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+          <div class="form-group">
+            <label>Nivel Educativo</label>
+            <select name="nivel_educativo" style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 8px;">
+              <option value="">Seleccione...</option>
+              <option value="Primaria" {% if empleado.nivel_educativo == 'Primaria' %}selected{% endif %}>Primaria</option>
+              <option value="Bachiller" {% if empleado.nivel_educativo == 'Bachiller' %}selected{% endif %}>Bachiller</option>
+              <option value="Tecnico" {% if empleado.nivel_educativo == 'Tecnico' %}selected{% endif %}>Técnico</option>
+              <option value="Tecnologo" {% if empleado.nivel_educativo == 'Tecnologo' %}selected{% endif %}>Tecnólogo</option>
+              <option value="Profesional" {% if empleado.nivel_educativo == 'Profesional' %}selected{% endif %}>Profesional</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Estrato</label>
+            <input type="number" name="estrato" min="1" max="6" value="{{ empleado.estrato or '' }}">
+          </div>
+          <div class="form-group">
+            <label>Etnia (Opcional)</label>
+            <input type="text" name="etnia" value="{{ empleado.etnia or '' }}">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 20px;">Guardar Cambios</button>
+        <a href="/empleados/ver/{{ empleado.id }}" style="display: block; text-align: center; margin-top: 15px; color: #6B7280; text-decoration: none;">Cancelar</a>
+      </form>
+    </div>
+  </main>
+</div>
+{% endblock %}

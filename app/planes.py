@@ -1,7 +1,9 @@
-from fastapi import APIRouter, Request, Depends, Form
+from fastapi import APIRouter, Request, Depends, Form, File, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
+import os
+import shutil
 from app.database import get_db
 from app.auth import decode_token
 from app.models import PlanActividad, Empresa, Usuario
@@ -56,15 +58,16 @@ def ver_planes(empresa_id: int, request: Request, db: Session = Depends(get_db))
         "pct_anual": pct_anual, "pct_cap": pct_cap
     })
 
-# 3. Agregar nueva actividad
+# 3. Agregar nueva actividad CON ARCHIVO
 @router.post("/planes/agregar/{empresa_id}", response_class=HTMLResponse)
-def agregar_actividad(
+async def agregar_actividad(
     empresa_id: int,
     request: Request,
     tipo_plan: str = Form(...),
     mes: str = Form(...),
     actividad: str = Form(...),
     asesor_id: str = Form(None),
+    archivo: UploadFile = File(None),
     db: Session = Depends(get_db)
 ):
     user = obtener_usuario(request, db)
@@ -72,6 +75,13 @@ def agregar_actividad(
         return RedirectResponse(url=f"/planes/ver/{empresa_id}", status_code=302)
     
     asesor = int(asesor_id) if asesor_id and asesor_id != "" else None
+    ruta_guardada = None
+    if archivo and archivo.filename != "":
+        os.makedirs("app/static/uploads", exist_ok=True)
+        nombre_seguro = f"plan_{empresa_id}_{archivo.filename}"
+        ruta_guardada = f"/static/uploads/{nombre_seguro}"
+        with open(f"app/static/uploads/{nombre_seguro}", "wb") as buffer:
+            shutil.copyfileobj(archivo.file, buffer)
     
     nueva = PlanActividad(
         empresa_id=empresa_id,
@@ -79,6 +89,7 @@ def agregar_actividad(
         mes=mes,
         actividad=actividad,
         asesor_id=asesor,
+        archivo=ruta_guardada,
         estado="Pendiente"
     )
     db.add(nueva)
@@ -132,9 +143,9 @@ def form_editar_actividad(actividad_id: int, request: Request, db: Session = Dep
         "request": request, "user": user, "actividad": actividad, "asesores": asesores
     })
 
-# 7. Guardar edición
+# 7. Guardar edición CON ARCHIVO
 @router.post("/planes/editar/{actividad_id}", response_class=HTMLResponse)
-def guardar_edicion_actividad(
+async def guardar_edicion_actividad(
     actividad_id: int,
     request: Request,
     tipo_plan: str = Form(...),
@@ -142,6 +153,7 @@ def guardar_edicion_actividad(
     actividad: str = Form(...),
     asesor_id: str = Form(None),
     estado: str = Form(...),
+    archivo: UploadFile = File(None),
     db: Session = Depends(get_db)
 ):
     user = obtener_usuario(request, db)
@@ -155,6 +167,15 @@ def guardar_edicion_actividad(
         act.actividad = actividad
         act.asesor_id = int(asesor_id) if asesor_id and asesor_id != "" else None
         act.estado = estado
+        
+        if archivo and archivo.filename != "":
+            os.makedirs("app/static/uploads", exist_ok=True)
+            nombre_seguro = f"plan_{act.empresa_id}_{archivo.filename}"
+            ruta_guardada = f"/static/uploads/{nombre_seguro}"
+            with open(f"app/static/uploads/{nombre_seguro}", "wb") as buffer:
+                shutil.copyfileobj(archivo.file, buffer)
+            act.archivo = ruta_guardada
+        
         db.commit()
         return RedirectResponse(url=f"/planes/ver/{act.empresa_id}", status_code=302)
     

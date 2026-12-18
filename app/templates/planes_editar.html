@@ -17,9 +17,7 @@
       <a href="/prospectos/lista">Prospectos (CRM)</a>
       <a href="/comisiones/lista">Comisiones</a>
       <a href="/cursos/lista">Cursos y Capacitaciones</a>
-      <a href="/sgsst/lista">Registros SG-SST</a>
       <a href="/cumplimiento/lista">Cumplimiento 0312</a>
-<a href="/planes/lista">Planes Anual y Capacitaciones</a>
       <a href="/planes/lista" style="background-color: #152C6B;">Planes Anual y Capacitaciones</a>
       {% if user.rol == 'admin' %}
       <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
@@ -37,7 +35,7 @@
     <p class="subtitle">Modifica los datos de la actividad del plan</p>
 
     <div class="card" style="max-width: 600px;">
-      <form method="post" action="/planes/editar/{{ actividad.id }}">
+      <form method="post" action="/planes/editar/{{ actividad.id }}" enctype="multipart/form-data">
         
         <div class="form-group">
           <label>Tipo de Plan</label>
@@ -77,6 +75,14 @@
             <option value="Pendiente" {% if actividad.estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
             <option value="Realizado" {% if actividad.estado == 'Realizado' %}selected{% endif %}>Realizado</option>
           </select>
+        </div>
+
+        <div class="form-group">
+          <label>Adjuntar Evidencia (Archivo)</label>
+          <input type="file" name="archivo" style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 8px;">
+          {% if actividad.archivo %}
+            <p style="font-size: 12px; color: #1E3A8A; margin-top: 5px;">Ya hay un archivo guardado: <a href="{{ actividad.archivo }}" target="_blank">👁️ Ver archivo</a></p>
+          {% endif %}
         </div>
 
         <button type="submit" class="btn-primary" style="margin-top: 20px;">Guardar Cambios</button>

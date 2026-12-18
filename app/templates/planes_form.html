@@ -17,9 +17,7 @@
       <a href="/prospectos/lista">Prospectos (CRM)</a>
       <a href="/comisiones/lista">Comisiones</a>
       <a href="/cursos/lista">Cursos y Capacitaciones</a>
-      <a href="/sgsst/lista">Registros SG-SST</a>
       <a href="/cumplimiento/lista">Cumplimiento 0312</a>
-<a href="/planes/lista">Planes Anual y Capacitaciones</a>
       <a href="/planes/lista" style="background-color: #152C6B;">Planes Anual y Capacitaciones</a>
       {% if user.rol == 'admin' %}
       <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
@@ -50,8 +48,8 @@
     {% if user.rol in ['admin', 'asesor_n1', 'asesor_n2', 'asesor_n3'] %}
     <div class="card" style="margin-bottom: 20px;">
       <h3 style="color: #1E3A8A; margin-top: 0;">Agregar Actividad</h3>
-      <form method="post" action="/planes/agregar/{{ empresa.id }}">
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 10px;">
+      <form method="post" action="/planes/agregar/{{ empresa.id }}" enctype="multipart/form-data">
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr; gap: 10px;">
           <div class="form-group">
             <label>Tipo de Plan</label>
             <select name="tipo_plan" required style="width: 100%; padding: 8px; border: 1px solid #D1D5DB; border-radius: 8px;">
@@ -89,6 +87,10 @@
               {% endfor %}
             </select>
           </div>
+          <div class="form-group">
+            <label>Evidencia (Archivo)</label>
+            <input type="file" name="archivo" style="width: 100%; padding: 6px; border: 1px solid #D1D5DB; border-radius: 8px;">
+          </div>
           <div class="form-group" style="display: flex; align-items: flex-end;">
             <button type="submit" class="btn-primary" style="width: 100%;">Agregar</button>
           </div>
@@ -110,6 +112,7 @@
               <th style="padding: 10px; text-align: left;">Actividad</th>
               <th style="padding: 10px; text-align: left;">Asesor</th>
               <th style="padding: 10px; text-align: left;">Estado</th>
+              <th style="padding: 10px; text-align: center;">Evidencia</th>
               <th style="padding: 10px; text-align: center;">Acciones</th>
             </tr>
           </thead>
@@ -125,6 +128,13 @@
                   <span style="background: #D1FAE5; color: #065F46; padding: 4px 8px; border-radius: 4px; font-weight: bold;">Realizado</span>
                 {% else %}
                   <span style="background: #FEF3C7; color: #92400E; padding: 4px 8px; border-radius: 4px; font-weight: bold;">Pendiente</span>
+                {% endif %}
+              </td>
+              <td style="padding: 10px; text-align: center;">
+                {% if a.archivo %}
+                  <a href="{{ a.archivo }}" target="_blank" style="color: #1E3A8A; font-weight: bold; text-decoration: none;">👁️ Ver</a>
+                {% else %}
+                  <span style="color: #9CA3AF;">—</span>
                 {% endif %}
               </td>
               <td style="padding: 10px; text-align: center;">

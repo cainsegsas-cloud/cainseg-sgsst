@@ -3,7 +3,7 @@
 <div class="dashboard-container">
   <aside class="sidebar">
     <div class="sidebar-header">
-      <h2>VALOSEG</h2>
+      <h2>Cainseg SAS</h2>
       <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
     </div>
     <nav class="sidebar-nav">
@@ -17,9 +17,10 @@
       <a href="/prospectos/lista">Prospectos (CRM)</a>
       <a href="/comisiones/lista">Comisiones</a>
       <a href="/cursos/lista">Cursos y Capacitaciones</a>
-      <a href="/sgsst/lista">Registros SG-SST</a>
+      
       <a href="/cumplimiento/lista">Cumplimiento 0312</a>
-<a href="/planes/lista">Planes Anual y Capacitaciones</a>
+      <a href="/planes/lista">Planes Anual y Capacitaciones</a>
+<a href="/accidentes/lista">Accidentalidad e Incidentalidad</a>
       {% if user.rol == 'admin' %}
       <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
       {% endif %}
@@ -64,6 +65,7 @@
               <td style="padding: 15px;">{{ emp.eps or 'N/A' }}</td>
               <td style="padding: 15px;">{{ emp.arl or 'N/A' }}</td>
               <td style="padding: 15px; text-align: center;">
+                <a href="/empleados/ver/{{ emp.id }}" style="color: #1E3A8A; font-weight: bold; text-decoration: none; background: #DBEAFE; padding: 8px 12px; border-radius: 6px; margin-right: 5px;">👁️ Ver</a>
                 <a href="/examenes/ver/{{ emp.id }}" style="color: #65A30D; font-weight: bold; text-decoration: none; background: #ECFCCB; padding: 8px 12px; border-radius: 6px; margin-right: 5px;">👁️ Ver Exámenes</a>
                 <a href="/examenes/nuevo/{{ emp.id }}" style="color: #1E3A8A; font-weight: bold; text-decoration: none; background: #E0E7FF; padding: 8px 12px; border-radius: 6px;">📄 Subir</a>
                 {% if user.rol == 'admin' %}

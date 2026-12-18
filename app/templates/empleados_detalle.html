@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>VALOSEG</h2>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #93C5FD;">SG-SST</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/empresas/lista">Empresas</a>
+      <a href="/centros/lista">Centros de trabajo</a>
+      <a href="/empleados/lista" style="background-color: #152C6B;">Empleados</a>
+      <a href="/examenes/todos">Exámenes ocupacionales</a>
+      <a href="/documentos/lista">Documentos</a>
+      <a href="/tickets/lista">Tickets</a>
+      <a href="/prospectos/lista">Prospectos (CRM)</a>
+      <a href="/comisiones/lista">Comisiones</a>
+      <a href="/cursos/lista">Cursos y Capacitaciones</a>
+      
+      <a href="/cumplimiento/lista">Cumplimiento 0312</a>
+      <a href="/planes/lista">Planes Anual y Capacitaciones</a>
+<a href="/accidentes/lista">Accidentalidad e Incidentalidad</a>
+      {% if user.rol == 'admin' %}
+      <a href="/usuarios/lista" style="border-top: 1px solid #152C6B; margin-top: 10px; padding-top: 15px;">⚙️ Usuarios y Roles</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <p style="margin: 0; font-weight: bold;">{{ user.nombre }}</p>
+      <p style="margin: 0; color: #93C5FD;">{{ user.rol }}</p>
+      <a href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Detalle del Empleado</h1>
+    <p class="subtitle">{{ empleado.nombre_completo }}</p>
+
+    <div class="card" style="max-width: 700px; margin-bottom: 20px;">
+      <h3 style="color: #1E3A8A; margin-top: 0;">Datos Personales</h3>
+      <p><strong>Nombre:</strong> {{ empleado.nombre_completo }}</p>
+      <p><strong>Documento:</strong> {{ empleado.tipo_documento }} {{ empleado.numero_documento }}</p>
+      <p><strong>Fecha de Nacimiento:</strong> {{ empleado.fecha_nacimiento or 'N/A' }}</p>
+      <p><strong>Sexo:</strong> {{ empleado.sexo or 'N/A' }}</p>
+    </div>
+
+    <div class="card" style="max-width: 700px; margin-bottom: 20px;">
+      <h3 style="color: #1E3A8A; margin-top: 0;">Contacto</h3>
+      <p><strong>Dirección:</strong> {{ empleado.direccion or 'N/A' }}</p>
+      <p><strong>Barrio:</strong> {{ empleado.barrio or 'N/A' }}</p>
+      <p><strong>Localidad:</strong> {{ empleado.localidad or 'N/A' }}</p>
+      <p><strong>Celular:</strong> {{ empleado.celular or 'N/A' }}</p>
+    </div>
+
+    <div class="card" style="max-width: 700px; margin-bottom: 20px;">
+      <h3 style="color: #1E3A8A; margin-top: 0;">Datos Laborales y Seguridad Social</h3>
+      <p><strong>Cargo:</strong> {{ empleado.cargo or 'N/A' }}</p>
+      <p><strong>Tipo de Contrato:</strong> {{ empleado.tipo_contrato or 'N/A' }}</p>
+      <p><strong>Fecha de Ingreso:</strong> {{ empleado.fecha_ingreso or 'N/A' }}</p>
+      <p><strong>ARL:</strong> {{ empleado.arl or 'N/A' }}</p>
+      <p><strong>EPS:</strong> {{ empleado.eps or 'N/A' }}</p>
+    </div>
+
+    <div class="card" style="max-width: 700px; margin-bottom: 20px;">
+      <h3 style="color: #1E3A8A; margin-top: 0;">Contacto de Emergencia</h3>
+      <p><strong>Nombre:</strong> {{ empleado.nombre_contacto or 'N/A' }}</p>
+      <p><strong>Parentesco:</strong> {{ empleado.parentesco or 'N/A' }}</p>
+      <p><strong>Celular:</strong> {{ empleado.celular_contacto or 'N/A' }}</p>
+    </div>
+
+    <div class="card" style="max-width: 700px; margin-bottom: 20px;">
+      <h3 style="color: #1E3A8A; margin-top: 0;">Perfil Sociodemográfico</h3>
+      <p><strong>Nivel Educativo:</strong> {{ empleado.nivel_educativo or 'N/A' }}</p>
+      <p><strong>Estrato:</strong> {{ empleado.estrato or 'N/A' }}</p>
+      <p><strong>Etnia:</strong> {{ empleado.etnia or 'N/A' }}</p>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <a href="/empleados/editar/{{ empleado.id }}" class="btn-primary" style="display: inline-block; text-decoration: none; margin-right: 10px;">✏️ Editar Empleado</a>
+      <a href="/empleados/lista" style="color: #6B7280; text-decoration: none;">← Volver a la lista de empleados</a>
+    </div>
+  </main>
+</div>
+{% endblock %}

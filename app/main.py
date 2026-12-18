@@ -19,6 +19,7 @@ from app.cursos import router as cursos_router
 from app.sgsst import router as sgsst_router
 from app.cumplimiento import router as cumplimiento_router
 from app.planes import router as planes_router
+from app.accidentes import router as accidentes_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -28,11 +29,11 @@ templates = Jinja2Templates(directory="app/templates")
 
 def crear_admin_inicial():
     db = next(get_db())
-    if not db.query(Usuario).filter(Usuario.email == "admin@VALOSEG.com").first():
+    if not db.query(Usuario).filter(Usuario.email == "admin@gesseg.com").first():
         admin = Usuario(
-            nombre="Administrador VALOSEG",
-            email="admin@VALOSEG.com",
-            password_hash=hash_password("VALOSEG2024*"),
+            nombre="Administrador",
+            email="admin@gesseg.com",
+            password_hash=hash_password("Gesseg2024*"),
             rol="admin",
         )
         db.add(admin)
@@ -84,18 +85,20 @@ def dashboard(request: Request, db: Session = Depends(get_db)):
     if not user:
         return RedirectResponse(url="/login", status_code=302)
 
-    from app.models import Empresa, Ticket, ExamenOcupacional
+    from app.models import Empresa, Ticket, ExamenOcupacional, CasoAccidente
     
     total_empresas = db.query(Empresa).count()
     tickets_abiertos = db.query(Ticket).filter(Ticket.estado != "Resuelto").count()
     total_examenes = db.query(ExamenOcupacional).count()
+    total_casos = db.query(CasoAccidente).count()
 
     return templates.TemplateResponse("dashboard.html", {
         "request": request, 
         "user": user,
         "total_empresas": total_empresas,
         "tickets_abiertos": tickets_abiertos,
-        "total_examenes": total_examenes
+        "total_examenes": total_examenes,
+        "total_casos": total_casos
     })
 
 @app.get("/logout")
@@ -117,3 +120,4 @@ app.include_router(cursos_router)
 app.include_router(sgsst_router)
 app.include_router(cumplimiento_router)
 app.include_router(planes_router)
+app.include_router(accidentes_router)
